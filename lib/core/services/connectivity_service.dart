@@ -7,7 +7,7 @@ class ConnectivityService {
   final Connectivity _connectivity;
 
   ConnectivityService({Connectivity? connectivity})
-      : _connectivity = connectivity ?? Connectivity();
+    : _connectivity = connectivity ?? Connectivity();
 
   static bool _isOnline(List<ConnectivityResult> results) =>
       results.any((r) => r != ConnectivityResult.none);

@@ -26,22 +26,22 @@ class PetFormViewModel extends BaseViewModel {
 
   /// Enregistre l'animal. [isOnline] évite de lancer un upload voué à l'échec.
   Future<bool> save(Pet pet, {required bool isOnline}) => runTask(() async {
-        var toSave = pet.copyWith(photoUrl: initial?.photoUrl);
-        final photo = _newPhoto;
-        if (photo != null) {
-          if (!isOnline) {
-            throw const AppException(
-              "Pas de connexion : impossible d'envoyer la photo. "
-              'Retirez-la ou réessayez plus tard.',
-            );
-          }
-          final url = await _images.uploadImage(photo, folder: 'pet_photos');
-          toSave = toSave.copyWith(photoUrl: url);
-        }
-        if (isEditing) {
-          await _repo.updatePet(toSave.copyWith(id: initial!.id));
-        } else {
-          await _repo.addPet(toSave);
-        }
-      });
+    var toSave = pet.copyWith(photoUrl: initial?.photoUrl);
+    final photo = _newPhoto;
+    if (photo != null) {
+      if (!isOnline) {
+        throw const AppException(
+          "Pas de connexion : impossible d'envoyer la photo. "
+          'Retirez-la ou réessayez plus tard.',
+        );
+      }
+      final url = await _images.uploadImage(photo, folder: 'pet_photos');
+      toSave = toSave.copyWith(photoUrl: url);
+    }
+    if (isEditing) {
+      await _repo.updatePet(toSave.copyWith(id: initial!.id));
+    } else {
+      await _repo.addPet(toSave);
+    }
+  });
 }

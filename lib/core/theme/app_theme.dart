@@ -27,10 +27,8 @@ class AppTheme {
       surface: surface,
     );
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
-    final text = GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(
-      bodyColor: textPrimary,
-      displayColor: textPrimary,
-    );
+    final text = GoogleFonts.plusJakartaSansTextTheme(base.textTheme)
+        .apply(bodyColor: textPrimary, displayColor: textPrimary);
 
     OutlineInputBorder outline(Color color, [double width = 1]) =>
         OutlineInputBorder(

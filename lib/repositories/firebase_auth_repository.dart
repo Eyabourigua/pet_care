@@ -16,9 +16,9 @@ class FirebaseAuthRepository implements AuthRepository {
     required UserRepository userRepository,
     FirebaseAuth? auth,
     GoogleSignIn? googleSignIn,
-  })  : _users = userRepository,
-        _auth = auth ?? FirebaseAuth.instance,
-        _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
+  }) : _users = userRepository,
+       _auth = auth ?? FirebaseAuth.instance,
+       _googleSignIn = googleSignIn ?? GoogleSignIn.instance;
 
   @override
   Stream<User?> authStateChanges() => _auth.userChanges();
@@ -95,7 +95,9 @@ class FirebaseAuthRepository implements AuthRepository {
       return user;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
-      throw AppException('Connexion Google impossible : ${e.description ?? e.code.name}');
+      throw AppException(
+        'Connexion Google impossible : ${e.description ?? e.code.name}',
+      );
     } catch (e) {
       throw ErrorMapper.from(e);
     }

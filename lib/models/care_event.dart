@@ -51,14 +51,14 @@ class CareEvent {
       !done && date.isBefore(DateUtils.dateOnly(DateTime.now()));
 
   CareEvent copyWith({bool? done}) => CareEvent(
-        id: id,
-        petId: petId,
-        type: type,
-        title: title,
-        date: date,
-        notes: notes,
-        done: done ?? this.done,
-      );
+    id: id,
+    petId: petId,
+    type: type,
+    title: title,
+    date: date,
+    notes: notes,
+    done: done ?? this.done,
+  );
 
   factory CareEvent.fromFirestore(
     String petId,
@@ -77,10 +77,10 @@ class CareEvent {
   }
 
   Map<String, dynamic> toFirestore() => {
-        'type': type.name,
-        'title': title,
-        'date': Timestamp.fromDate(date),
-        'notes': notes,
-        'done': done,
-      };
+    'type': type.name,
+    'title': title,
+    'date': Timestamp.fromDate(date),
+    'notes': notes,
+    'done': done,
+  };
 }

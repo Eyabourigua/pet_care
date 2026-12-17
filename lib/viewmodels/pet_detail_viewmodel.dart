@@ -20,16 +20,20 @@ class PetDetailViewModel extends BaseViewModel {
   CareType? _filter;
 
   PetDetailViewModel(this._repo, this.petId) {
-    _subs.add(_repo.watchPet(petId).listen((pet) {
-      _deleted = _petLoaded && pet == null;
-      _pet = pet;
-      _petLoaded = true;
-      safeNotify();
-    }, onError: _onError));
-    _subs.add(_repo.watchEvents(petId).listen((events) {
-      _events = events;
-      safeNotify();
-    }, onError: _onError));
+    _subs.add(
+      _repo.watchPet(petId).listen((pet) {
+        _deleted = _petLoaded && pet == null;
+        _pet = pet;
+        _petLoaded = true;
+        safeNotify();
+      }, onError: _onError),
+    );
+    _subs.add(
+      _repo.watchEvents(petId).listen((events) {
+        _events = events;
+        safeNotify();
+      }, onError: _onError),
+    );
   }
 
   void _onError(dynamic e) {

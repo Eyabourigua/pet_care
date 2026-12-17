@@ -7,7 +7,6 @@ import '../../viewmodels/profile_viewmodel.dart';
 import '../pets/pet_detail_screen.dart';
 import '../pets/pet_form_screen.dart';
 import '../profile/profile_screen.dart';
-import '../widgets/pet_avatar.dart';
 import '../widgets/state_views.dart';
 
 /// Accueil : la liste de mes animaux, en temps réel.
@@ -17,37 +16,60 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final user = context.watch<ProfileViewModel>().user;
     final vm = context.watch<PetListViewModel>();
     final firstName = (user?.displayName ?? '').split(' ').first;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          firstName.isEmpty ? 'Mes animaux' : 'Bonjour $firstName 👋',
+        toolbarHeight: 72,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              firstName.isEmpty ? 'Bonjour' : 'Bonjour, $firstName',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.textTheme.bodySmall?.color,
+              ),
+            ),
+            const Text('Mes compagnons'),
+          ],
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsets.only(right: 16),
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: () => Navigator.pushNamed(context, ProfileScreen.route),
               child: CircleAvatar(
-                radius: 18,
+                radius: 22,
+                backgroundColor: theme.colorScheme.primary.withValues(
+                  alpha: 0.1,
+                ),
                 foregroundImage: user?.photoUrl != null
                     ? NetworkImage(user!.photoUrl!)
                     : null,
-                child: Text(user?.initials ?? ''),
+                child: Text(
+                  user?.initials ?? '',
+                  style: TextStyle(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.pushNamed(context, PetFormScreen.route),
-        icon: const Icon(Icons.add),
-        label: const Text('Ajouter'),
-      ),
+      floatingActionButton: vm.hasPets
+          ? FloatingActionButton.extended(
+              onPressed: () =>
+                  Navigator.pushNamed(context, PetFormScreen.route),
+              icon: const Icon(Icons.add),
+              label: const Text('Nouvel animal'),
+            )
+          : null,
       body: Builder(
         builder: (context) {
           if (vm.isInitialLoading) {
@@ -58,16 +80,19 @@ class HomeScreen extends StatelessWidget {
           }
           if (!vm.hasPets) {
             return EmptyState(
-              emoji: '🐾',
-              title: 'Aucun compagnon pour le moment',
+              icon: Icons.pets,
+              title: 'Aucun animal pour le moment',
               message:
-                  'Ajoutez votre premier animal pour suivre ses vaccins, repas '
-                  'et rendez-vous chez le vétérinaire.',
-              action: FilledButton.icon(
-                onPressed: () =>
-                    Navigator.pushNamed(context, PetFormScreen.route),
-                icon: const Icon(Icons.add),
-                label: const Text('Ajouter un animal'),
+                  'Ajoutez votre premier compagnon pour suivre ses vaccins, '
+                  'ses repas et ses rendez-vous chez le vétérinaire.',
+              action: SizedBox(
+                width: 220,
+                child: FilledButton.icon(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, PetFormScreen.route),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Ajouter un animal'),
+                ),
               ),
             );
           }
@@ -75,29 +100,29 @@ class HomeScreen extends StatelessWidget {
           return Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                 child: SearchBar(
-                  hintText: 'Rechercher (nom, race, espèce)',
+                  hintText: 'Rechercher un animal',
                   leading: const Icon(Icons.search),
                   onChanged: vm.search,
-                  elevation: const WidgetStatePropertyAll(0),
                 ),
               ),
               Expanded(
                 child: pets.isEmpty
                     ? const EmptyState(
-                        emoji: '🔍',
+                        icon: Icons.search_off,
                         title: 'Aucun résultat',
-                        message: 'Essayez un autre nom.',
+                        message:
+                            'Essayez un autre nom, une race ou une espèce.',
                       )
                     : GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
                         gridDelegate:
                             const SliverGridDelegateWithMaxCrossAxisExtent(
                               maxCrossAxisExtent: 220,
                               mainAxisSpacing: 12,
                               crossAxisSpacing: 12,
-                              childAspectRatio: 0.85,
+                              childAspectRatio: 0.78,
                             ),
                         itemCount: pets.length,
                         itemBuilder: (_, i) => _PetCard(pet: pets[i]),
@@ -118,10 +143,12 @@ class _PetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final subtitle = [
       pet.breed.isNotEmpty ? pet.breed : pet.species.label,
       if (pet.ageLabel != null) pet.ageLabel!,
     ].join(' · ');
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -130,32 +157,46 @@ class _PetCard extends StatelessWidget {
           PetDetailScreen.route,
           arguments: pet.id,
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Hero(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Hero(
                 tag: 'pet-${pet.id}',
-                child: PetAvatar(pet: pet, radius: 44),
+                child: pet.photoUrl != null
+                    ? Image.network(pet.photoUrl!, fit: BoxFit.cover)
+                    : Container(
+                        color: scheme.primary.withValues(alpha: 0.08),
+                        child: Icon(
+                          Icons.pets,
+                          size: 40,
+                          color: scheme.primary,
+                        ),
+                      ),
               ),
-              const SizedBox(height: 12),
-              Text(
-                pet.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    pet.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

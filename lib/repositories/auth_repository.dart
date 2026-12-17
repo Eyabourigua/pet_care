@@ -16,7 +16,10 @@ abstract interface class AuthRepository {
     required String password,
   });
 
-  Future<User> signInWithEmail({required String email, required String password});
+  Future<User> signInWithEmail({
+    required String email,
+    required String password,
+  });
 
   Future<User?> signInWithGoogle();
 

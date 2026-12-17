@@ -1,5 +1,10 @@
 /// Configuration Cloudinary (upload non signé).
-/// On remplira les deux valeurs à l'étape Cloudinary.
+///
+/// 1. Créez un compte sur https://cloudinary.com
+/// 2. Settings > Upload > Upload presets > "Add upload preset"
+///    avec Signing mode = **Unsigned**.
+/// 3. Renseignez les deux valeurs ci-dessous, ou passez-les au build :
+///    flutter run --dart-define=CLOUDINARY_CLOUD_NAME=xxx --dart-define=CLOUDINARY_UPLOAD_PRESET=yyy
 class CloudinaryConfig {
   CloudinaryConfig._();
 

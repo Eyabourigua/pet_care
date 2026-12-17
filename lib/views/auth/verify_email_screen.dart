@@ -49,9 +49,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     final vm = context.read<AuthViewModel>();
     final ok = await vm.resendVerification();
     if (!mounted) return;
-    showMessage(context,
-        ok ? 'Email de vérification renvoyé.' : vm.errorMessage!,
-        error: !ok);
+    showMessage(
+      context,
+      ok ? 'Email de vérification renvoyé.' : vm.errorMessage!,
+      error: !ok,
+    );
   }
 
   @override

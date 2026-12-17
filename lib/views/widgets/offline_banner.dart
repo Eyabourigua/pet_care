@@ -13,7 +13,6 @@ class OfflineBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final online = context.watch<ConnectivityViewModel>().isOnline;
-    final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
         AnimatedSize(
@@ -21,7 +20,7 @@ class OfflineBanner extends StatelessWidget {
           child: online
               ? const SizedBox(width: double.infinity)
               : Material(
-                  color: scheme.errorContainer,
+                  color: Theme.of(context).colorScheme.errorContainer,
                   child: SafeArea(
                     bottom: false,
                     child: Padding(
@@ -29,13 +28,22 @@ class OfflineBanner extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.wifi_off,
-                              size: 18, color: scheme.onErrorContainer),
+                          Icon(
+                            Icons.wifi_off,
+                            size: 18,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onErrorContainer,
+                          ),
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
                               'Hors ligne : vos modifications seront synchronisées au retour du réseau.',
-                              style: TextStyle(color: scheme.onErrorContainer),
+                              style: TextStyle(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onErrorContainer,
+                              ),
                             ),
                           ),
                         ],

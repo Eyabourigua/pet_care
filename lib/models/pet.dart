@@ -60,16 +60,16 @@ class Pet {
   }
 
   Pet copyWith({String? id, String? photoUrl}) => Pet(
-        id: id ?? this.id,
-        name: name,
-        species: species,
-        breed: breed,
-        birthDate: birthDate,
-        weightKg: weightKg,
-        photoUrl: photoUrl ?? this.photoUrl,
-        notes: notes,
-        createdAt: createdAt,
-      );
+    id: id ?? this.id,
+    name: name,
+    species: species,
+    breed: breed,
+    birthDate: birthDate,
+    weightKg: weightKg,
+    photoUrl: photoUrl ?? this.photoUrl,
+    notes: notes,
+    createdAt: createdAt,
+  );
 
   factory Pet.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const {};
@@ -87,12 +87,12 @@ class Pet {
   }
 
   Map<String, dynamic> toFirestore() => {
-        'name': name,
-        'species': species.name,
-        'breed': breed,
-        'birthDate': birthDate == null ? null : Timestamp.fromDate(birthDate!),
-        'weightKg': weightKg,
-        'photoUrl': photoUrl,
-        'notes': notes,
-      };
+    'name': name,
+    'species': species.name,
+    'breed': breed,
+    'birthDate': birthDate == null ? null : Timestamp.fromDate(birthDate!),
+    'weightKg': weightKg,
+    'photoUrl': photoUrl,
+    'notes': notes,
+  };
 }

@@ -11,5 +11,9 @@ abstract interface class UserRepository {
     String? photoUrl,
   });
 
-  Future<void> updateProfile(String uid, {String? displayName, String? photoUrl});
+  Future<void> updateProfile(
+    String uid, {
+    String? displayName,
+    String? photoUrl,
+  });
 }

@@ -8,15 +8,15 @@ class FirestoreUserRepository implements UserRepository {
   final FirebaseFirestore _db;
 
   FirestoreUserRepository({FirebaseFirestore? firestore})
-      : _db = firestore ?? FirebaseFirestore.instance;
+    : _db = firestore ?? FirebaseFirestore.instance;
 
   DocumentReference<Map<String, dynamic>> _doc(String uid) =>
       _db.collection('users').doc(uid);
 
   @override
   Stream<AppUser?> watchUser(String uid) => _doc(uid).snapshots().map(
-        (snap) => snap.exists ? AppUser.fromMap(snap.id, snap.data()!) : null,
-      );
+    (snap) => snap.exists ? AppUser.fromMap(snap.id, snap.data()!) : null,
+  );
 
   @override
   Future<void> createIfMissing({

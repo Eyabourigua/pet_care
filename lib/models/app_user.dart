@@ -24,24 +24,24 @@ class AppUser {
   }
 
   AppUser copyWith({String? displayName, String? photoUrl}) => AppUser(
-        uid: uid,
-        email: email,
-        displayName: displayName ?? this.displayName,
-        photoUrl: photoUrl ?? this.photoUrl,
-        createdAt: createdAt,
-      );
+    uid: uid,
+    email: email,
+    displayName: displayName ?? this.displayName,
+    photoUrl: photoUrl ?? this.photoUrl,
+    createdAt: createdAt,
+  );
 
   factory AppUser.fromMap(String uid, Map<String, dynamic> map) => AppUser(
-        uid: uid,
-        email: map['email'] as String? ?? '',
-        displayName: map['displayName'] as String? ?? '',
-        photoUrl: map['photoUrl'] as String?,
-        createdAt: (map['createdAt'] as Timestamp?)?.toDate(),
-      );
+    uid: uid,
+    email: map['email'] as String? ?? '',
+    displayName: map['displayName'] as String? ?? '',
+    photoUrl: map['photoUrl'] as String?,
+    createdAt: (map['createdAt'] as Timestamp?)?.toDate(),
+  );
 
   Map<String, dynamic> toMap() => {
-        'email': email,
-        'displayName': displayName,
-        'photoUrl': photoUrl,
-      };
+    'email': email,
+    'displayName': displayName,
+    'photoUrl': photoUrl,
+  };
 }
