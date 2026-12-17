@@ -151,7 +151,6 @@ class _CareEventFormScreenState extends State<CareEventFormScreen> {
                     decoration: const InputDecoration(
                       labelText: 'Date et heure',
                       prefixIcon: Icon(Icons.event),
-                      border: OutlineInputBorder(),
                     ),
                     child: Text(
                       DateFormat(
