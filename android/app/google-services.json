@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "339542522367",
+    "project_id": "pet-care-eya",
+    "storage_bucket": "pet-care-eya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:339542522367:android:e1f4c4de42b49d55054fca",
+        "android_client_info": {
+          "package_name": "com.eya.pet_care"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "339542522367-hh3jbepaq4ali2sogd16r0u6t04qeajm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3VEdSuNmF9m2kCmDXhszOXHn5UNDNlb0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "339542522367-hh3jbepaq4ali2sogd16r0u6t04qeajm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
