@@ -12,8 +12,9 @@ class ErrorMapper {
       'invalid-email' => "L'adresse email n'est pas valide.",
       'weak-password' => 'Mot de passe trop court ou trop faible.',
       'user-not-found' => 'Aucun compte ne correspond à cet email.',
-      'wrong-password' || 'invalid-credential' || 'INVALID_LOGIN_CREDENTIALS' =>
-        'Email ou mot de passe incorrect.',
+      'wrong-password' ||
+      'invalid-credential' ||
+      'INVALID_LOGIN_CREDENTIALS' => 'Email ou mot de passe incorrect.',
       'user-disabled' => 'Ce compte a été désactivé.',
       'too-many-requests' =>
         'Trop de tentatives. Réessayez dans quelques minutes.',

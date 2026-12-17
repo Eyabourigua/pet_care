@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../models/care_event.dart';
 import '../../models/pet.dart';
 import '../../viewmodels/pet_detail_viewmodel.dart';
@@ -67,7 +68,7 @@ class PetDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: const EmptyState(
-          emoji: '🫥',
+          icon: Icons.search_off,
           title: 'Animal introuvable',
           message: "Cette fiche n'existe plus.",
         ),
@@ -82,7 +83,8 @@ class PetDetailScreen extends StatelessWidget {
       ),
       body: CustomScrollView(
         slivers: [
-          SliverAppBar.large(
+          SliverAppBar(
+            pinned: true,
             title: Text(pet.name),
             actions: [
               IconButton(
@@ -108,7 +110,7 @@ class PetDetailScreen extends StatelessWidget {
           if (vm.totalEvents == 0)
             const SliverToBoxAdapter(
               child: EmptyState(
-                emoji: '💉',
+                icon: Icons.event_note_outlined,
                 title: 'Aucun soin enregistré',
                 message:
                     'Ajoutez un vaccin, un repas ou un rendez-vous '
@@ -116,7 +118,7 @@ class PetDetailScreen extends StatelessWidget {
               ),
             )
           else ...[
-            ..._section(context, pet, 'En retard', vm.overdue, Colors.red),
+            ..._section(context, pet, 'En retard', vm.overdue, AppTheme.danger),
             ..._section(context, pet, 'À venir', vm.upcoming, null),
             ..._section(context, pet, 'Historique', vm.history, null),
           ],
@@ -165,47 +167,93 @@ class _PetHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final next = vm.nextVaccine;
+    final weight = pet.weightKg == null
+        ? null
+        : '${NumberFormat('#.##', 'fr_FR').format(pet.weightKg)} kg';
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Hero(
-                tag: 'pet-${pet.id}',
-                child: PetAvatar(pet: pet, radius: 48),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _InfoChip('${pet.species.emoji} ${pet.species.label}'),
-                    if (pet.breed.isNotEmpty) _InfoChip(pet.breed),
-                    if (pet.ageLabel != null) _InfoChip('🎂 ${pet.ageLabel}'),
-                    if (pet.weightKg != null)
-                      _InfoChip(
-                        '⚖️ ${NumberFormat('#.##', 'fr_FR').format(pet.weightKg)} kg',
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Hero(
+                        tag: 'pet-${pet.id}',
+                        child: PetAvatar(pet: pet, size: 88, radius: 20),
                       ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _InfoRow(
+                              icon: Icons.category_outlined,
+                              text: pet.breed.isEmpty
+                                  ? pet.species.label
+                                  : '${pet.species.label} · ${pet.breed}',
+                            ),
+                            if (pet.ageLabel != null)
+                              _InfoRow(
+                                icon: Icons.cake_outlined,
+                                text: pet.ageLabel!,
+                              ),
+                            if (weight != null)
+                              _InfoRow(
+                                icon: Icons.monitor_weight_outlined,
+                                text: weight,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (pet.notes.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    const Divider(),
+                    const SizedBox(height: 12),
+                    Text(pet.notes, style: theme.textTheme.bodyMedium),
                   ],
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-          if (pet.notes.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text(pet.notes, style: theme.textTheme.bodyMedium),
-          ],
           if (next != null) ...[
             const SizedBox(height: 12),
-            Card(
-              color: theme.colorScheme.primaryContainer,
-              child: ListTile(
-                leading: const Icon(Icons.vaccines),
-                title: Text('Prochain vaccin : ${next.title}'),
-                subtitle: Text(_relativeDay(next.date)),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppTheme.accent.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(AppTheme.radius),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.vaccines, color: AppTheme.accent),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Prochain vaccin : ${next.title}',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          _relativeDay(next.date),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -215,13 +263,31 @@ class _PetHeader extends StatelessWidget {
   }
 }
 
-class _InfoChip extends StatelessWidget {
-  final String label;
-  const _InfoChip(this.label);
+class _InfoRow extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _InfoRow({required this.icon, required this.text});
 
   @override
-  Widget build(BuildContext context) =>
-      Chip(label: Text(label), visualDensity: VisualDensity.compact);
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: theme.textTheme.bodySmall?.color),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.bodyMedium,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _FilterBar extends StatelessWidget {
@@ -269,10 +335,14 @@ class _CareEventTile extends StatelessWidget {
       key: ValueKey(event.id),
       direction: DismissDirection.endToStart,
       background: Container(
-        color: Theme.of(context).colorScheme.error,
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.error,
+          borderRadius: BorderRadius.circular(AppTheme.radius),
+        ),
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24),
-        child: const Icon(Icons.delete, color: Colors.white),
+        child: const Icon(Icons.delete_outline, color: Colors.white),
       ),
       confirmDismiss: (_) => confirm(
         context,
@@ -286,28 +356,33 @@ class _CareEventTile extends StatelessWidget {
           showMessage(context, vm.errorMessage!, error: true);
         }
       },
-      child: ListTile(
-        onTap: onEdit,
-        leading: CircleAvatar(
-          backgroundColor: event.type.color.withValues(alpha: 0.15),
-          child: Icon(event.type.icon, color: event.type.color),
-        ),
-        title: Text(
-          event.title,
-          style: event.done
-              ? const TextStyle(decoration: TextDecoration.lineThrough)
-              : null,
-        ),
-        subtitle: Text(
-          '${event.type.label} · ${_relativeDay(event.date)}'
-          '${event.notes.isNotEmpty ? '\n${event.notes}' : ''}',
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-        ),
-        isThreeLine: event.notes.isNotEmpty,
-        trailing: Checkbox(
-          value: event.done,
-          onChanged: (_) => vm.toggleDone(event),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        child: Card(
+          child: ListTile(
+            onTap: onEdit,
+            leading: CircleAvatar(
+              backgroundColor: event.type.color.withValues(alpha: 0.15),
+              child: Icon(event.type.icon, color: event.type.color),
+            ),
+            title: Text(
+              event.title,
+              style: event.done
+                  ? const TextStyle(decoration: TextDecoration.lineThrough)
+                  : null,
+            ),
+            subtitle: Text(
+              '${event.type.label} · ${_relativeDay(event.date)}'
+              '${event.notes.isNotEmpty ? '\n${event.notes}' : ''}',
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+            isThreeLine: event.notes.isNotEmpty,
+            trailing: Checkbox(
+              value: event.done,
+              onChanged: (_) => vm.toggleDone(event),
+            ),
+          ),
         ),
       ),
     );

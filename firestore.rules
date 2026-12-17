@@ -19,7 +19,8 @@ service cloud.firestore {
                     && request.resource.data.email is string;
       allow delete: if false;
 
-      // Animaux et soins : users/{uid}/pets/... → réservé au propriétaire.
+      // Toutes les données métier de l'utilisateur sont rangées sous son
+      // propre document : users/{uid}/... → accès réservé au propriétaire.
       match /{document=**} {
         allow read, write: if isOwner(uid);
       }

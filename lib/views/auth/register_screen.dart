@@ -36,8 +36,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final ok = await vm.signUp(_name.text, _email.text, _password.text);
     if (!mounted) return;
     if (ok) {
-      showMessage(context,
-          'Compte créé ! Un email de vérification a été envoyé à ${_email.text.trim()}.');
+      showMessage(
+        context,
+        'Compte créé ! Un email de vérification a été envoyé à ${_email.text.trim()}.',
+      );
       // Retour à la racine : l'AuthGate affiche l'écran de vérification.
       Navigator.popUntil(context, (r) => r.isFirst);
     } else {

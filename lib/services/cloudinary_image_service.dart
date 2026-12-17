@@ -12,7 +12,7 @@ class CloudinaryImageService implements ImageStorageService {
   final http.Client _client;
 
   CloudinaryImageService({http.Client? client})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   @override
   Future<String> uploadImage(File file, {String? folder}) async {
@@ -27,13 +27,15 @@ class CloudinaryImageService implements ImageStorageService {
         ..fields['folder'] = folder ?? CloudinaryConfig.folder
         ..files.add(await http.MultipartFile.fromPath('file', file.path));
 
-      final streamed =
-          await _client.send(request).timeout(const Duration(seconds: 60));
+      final streamed = await _client
+          .send(request)
+          .timeout(const Duration(seconds: 60));
       final response = await http.Response.fromStream(streamed);
       final body = jsonDecode(response.body) as Map<String, dynamic>;
 
       if (response.statusCode != 200) {
-        final error = (body['error'] as Map?)?['message'] ?? response.statusCode;
+        final error =
+            (body['error'] as Map?)?['message'] ?? response.statusCode;
         throw AppException("Échec de l'envoi de l'image : $error");
       }
       return body['secure_url'] as String;

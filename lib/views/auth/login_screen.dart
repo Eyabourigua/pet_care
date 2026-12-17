@@ -57,15 +57,35 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.pets, size: 72, color: theme.colorScheme.primary),
-                  const SizedBox(height: 12),
-                  Text('Pet Care',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineMedium),
-                  const SizedBox(height: 4),
-                  Text('Connectez-vous pour retrouver vos compagnons',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium),
+                  Center(
+                    child: Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(22),
+                      ),
+                      child: const Icon(
+                        Icons.pets,
+                        size: 38,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'Bon retour',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Connectez-vous pour suivre la santé de vos compagnons.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.textTheme.bodySmall?.color,
+                    ),
+                  ),
                   const SizedBox(height: 32),
                   AppTextField(
                     controller: _email,
@@ -89,7 +109,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () => Navigator.pushNamed(
-                          context, ForgotPasswordScreen.route),
+                        context,
+                        ForgotPasswordScreen.route,
+                      ),
                       child: const Text('Mot de passe oublié ?'),
                     ),
                   ),
@@ -101,22 +123,27 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: _submit,
                   ),
                   const SizedBox(height: 16),
-                  const Row(children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8),
-                      child: Text('ou'),
-                    ),
-                    Expanded(child: Divider()),
-                  ]),
+                  const Row(
+                    children: [
+                      Expanded(child: Divider()),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8),
+                        child: Text('ou'),
+                      ),
+                      Expanded(child: Divider()),
+                    ],
+                  ),
                   const SizedBox(height: 16),
-                  SizedBox(
-                    height: 48,
-                    child: OutlinedButton.icon(
-                      onPressed: vm.isLoading ? null : _google,
-                      icon: const Icon(Icons.g_mobiledata, size: 32),
-                      label: const Text('Continuer avec Google'),
+                  OutlinedButton.icon(
+                    onPressed: vm.isLoading ? null : _google,
+                    icon: Text(
+                      'G',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: const Color(0xFF4285F4),
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
+                    label: const Text('Continuer avec Google'),
                   ),
                   const SizedBox(height: 24),
                   Row(

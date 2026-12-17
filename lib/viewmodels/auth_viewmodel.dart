@@ -14,8 +14,8 @@ class AuthViewModel extends BaseViewModel {
       runTask(() => _repo.signInWithEmail(email: email, password: password));
 
   Future<bool> signUp(String name, String email, String password) => runTask(
-        () => _repo.signUpWithEmail(name: name, email: email, password: password),
-      );
+    () => _repo.signUpWithEmail(name: name, email: email, password: password),
+  );
 
   Future<bool> signInWithGoogle() => runTask(_repo.signInWithGoogle);
 

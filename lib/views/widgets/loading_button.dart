@@ -19,7 +19,7 @@ class LoadingButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 48,
+      height: 52,
       child: FilledButton.icon(
         onPressed: isLoading ? null : onPressed,
         icon: isLoading

@@ -40,10 +40,12 @@ class PetListViewModel extends BaseViewModel {
     if (_query.isEmpty) return _pets;
     final q = _query.toLowerCase();
     return _pets
-        .where((p) =>
-            p.name.toLowerCase().contains(q) ||
-            p.breed.toLowerCase().contains(q) ||
-            p.species.label.toLowerCase().contains(q))
+        .where(
+          (p) =>
+              p.name.toLowerCase().contains(q) ||
+              p.breed.toLowerCase().contains(q) ||
+              p.species.label.toLowerCase().contains(q),
+        )
         .toList();
   }
 

@@ -20,8 +20,8 @@ class FirestorePetRepository implements PetRepository {
   static const _offlineTolerance = Duration(seconds: 2);
 
   FirestorePetRepository({required String uid, FirebaseFirestore? firestore})
-      : _uid = uid,
-        _db = firestore ?? FirebaseFirestore.instance;
+    : _uid = uid,
+      _db = firestore ?? FirebaseFirestore.instance;
 
   CollectionReference<Map<String, dynamic>> get _pets =>
       _db.collection('users').doc(_uid).collection('pets');
@@ -56,18 +56,22 @@ class FirestorePetRepository implements PetRepository {
   @override
   Future<String> addPet(Pet pet) async {
     final ref = _pets.doc(); // id généré localement : utilisable hors ligne
-    await _write(ref.set({
-      ...pet.toFirestore(),
-      'createdAt': FieldValue.serverTimestamp(),
-    }));
+    await _write(
+      ref.set({
+        ...pet.toFirestore(),
+        'createdAt': FieldValue.serverTimestamp(),
+      }),
+    );
     return ref.id;
   }
 
   @override
-  Future<void> updatePet(Pet pet) => _write(_pets.doc(pet.id).update({
-        ...pet.toFirestore(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      }));
+  Future<void> updatePet(Pet pet) => _write(
+    _pets.doc(pet.id).update({
+      ...pet.toFirestore(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }),
+  );
 
   @override
   Future<void> deletePet(String petId) async {
@@ -91,8 +95,9 @@ class FirestorePetRepository implements PetRepository {
   Stream<List<CareEvent>> watchEvents(String petId) => _events(petId)
       .orderBy('date')
       .snapshots()
-      .map((q) =>
-          q.docs.map((d) => CareEvent.fromFirestore(petId, d)).toList());
+      .map(
+        (q) => q.docs.map((d) => CareEvent.fromFirestore(petId, d)).toList(),
+      );
 
   @override
   Future<void> addEvent(CareEvent event) =>

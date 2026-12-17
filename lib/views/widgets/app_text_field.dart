@@ -46,7 +46,6 @@ class _AppTextFieldState extends State<AppTextField> {
       decoration: InputDecoration(
         labelText: widget.label,
         prefixIcon: widget.icon == null ? null : Icon(widget.icon),
-        border: const OutlineInputBorder(),
         suffixIcon: widget.obscure
             ? IconButton(
                 tooltip: _hidden ? 'Afficher' : 'Masquer',

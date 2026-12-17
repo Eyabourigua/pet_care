@@ -132,7 +132,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
         context,
         vm.isEditing
             ? '${pet.name} a été modifié.'
-            : '${pet.name} a été ajouté 🎉',
+            : '${pet.name} a été ajouté.',
       );
       Navigator.pop(context);
     } else {
@@ -172,15 +172,10 @@ class _PetFormScreenState extends State<PetFormScreen> {
                     radius: 56,
                     backgroundColor: scheme.secondaryContainer,
                     foregroundImage: image,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _species.emoji,
-                          style: const TextStyle(fontSize: 36),
-                        ),
-                        const Text('Photo', style: TextStyle(fontSize: 12)),
-                      ],
+                    child: Icon(
+                      Icons.add_a_photo_outlined,
+                      size: 32,
+                      color: scheme.primary,
                     ),
                   ),
                 ),
@@ -206,14 +201,10 @@ class _PetFormScreenState extends State<PetFormScreen> {
                   decoration: const InputDecoration(
                     labelText: 'Espèce *',
                     prefixIcon: Icon(Icons.category_outlined),
-                    border: OutlineInputBorder(),
                   ),
                   items: [
                     for (final s in Species.values)
-                      DropdownMenuItem(
-                        value: s,
-                        child: Text('${s.emoji}  ${s.label}'),
-                      ),
+                      DropdownMenuItem(value: s, child: Text(s.label)),
                   ],
                   onChanged: (s) => setState(() => _species = s!),
                 ),
@@ -234,7 +225,6 @@ class _PetFormScreenState extends State<PetFormScreen> {
                           decoration: const InputDecoration(
                             labelText: 'Naissance',
                             prefixIcon: Icon(Icons.cake_outlined),
-                            border: OutlineInputBorder(),
                           ),
                           child: Text(
                             _birthDate == null
