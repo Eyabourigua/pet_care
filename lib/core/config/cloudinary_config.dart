@@ -10,18 +10,18 @@ class CloudinaryConfig {
 
   static const String cloudName = String.fromEnvironment(
     'CLOUDINARY_CLOUD_NAME',
-    defaultValue: 'VOTRE_CLOUD_NAME',
+    defaultValue: 'jrkbufgz',
   );
 
   static const String uploadPreset = String.fromEnvironment(
     'CLOUDINARY_UPLOAD_PRESET',
-    defaultValue: 'VOTRE_UPLOAD_PRESET',
+    defaultValue: 'pet_care',
   );
 
   static const String folder = 'profile_photos';
 
   static bool get isConfigured =>
-      !cloudName.startsWith('VOTRE_') && !uploadPreset.startsWith('VOTRE_');
+      cloudName.isNotEmpty && uploadPreset.isNotEmpty;
 
   static Uri get uploadUri =>
       Uri.parse('https://api.cloudinary.com/v1_1/$cloudName/image/upload');
