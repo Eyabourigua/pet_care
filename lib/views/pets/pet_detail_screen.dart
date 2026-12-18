@@ -296,11 +296,13 @@ class _FilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 56,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    // Wrap : les filtres passent à la ligne au lieu de défiler,
+    // tous restent visibles (souris, émulateur ou téléphone).
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
         children: [
           FilterChip(
             label: const Text('Tout'),
@@ -308,14 +310,11 @@ class _FilterBar extends StatelessWidget {
             onSelected: (_) => vm.setFilter(null),
           ),
           for (final t in CareType.values)
-            Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: FilterChip(
-                avatar: Icon(t.icon, size: 18, color: t.color),
-                label: Text(t.label),
-                selected: vm.filter == t,
-                onSelected: (_) => vm.setFilter(vm.filter == t ? null : t),
-              ),
+            FilterChip(
+              avatar: Icon(t.icon, size: 18, color: t.color),
+              label: Text(t.label),
+              selected: vm.filter == t,
+              onSelected: (_) => vm.setFilter(vm.filter == t ? null : t),
             ),
         ],
       ),
